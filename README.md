@@ -44,8 +44,8 @@ Workspace Root/
 6. `/tetraspec-executeTask` - Granular execution: reads active task logs, executes exactly one unchecked subtask, marks it complete, and stops to prevent token burn and agent laziness.
 
 ### Stage 4: Configuration Tweaks
-7. `/tetraspec-changeDatabase` - Swaps database engines (PostgreSQL, MySQL, SQLite, SQL Server) with impact disclosure.
-8. `/tetraspec-toggleAuth` - Adds authentication strategies (JWT, Session, OAuth) on demand.
+7. `/tetraspec-changeDatabase` - Swaps database engines (PostgreSQL, MySQL, SQLite, SQL Server) with impact disclosure. (experimental)
+8. `/tetraspec-toggleAuth` - Adds authentication strategies (JWT, Session, OAuth) on demand. (experimental)
 
 ### Stage 5: Presentation and Utilities
 9. `/tetraspec-archiveProject` - Captures full current state into an appendable archive for cross-agent handover and continuity.
