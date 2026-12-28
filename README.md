@@ -1,5 +1,5 @@
 ﻿# TetraSpec Framework
-
+# Note : this is the first iteration, it will gets more update as more Dev using it.
 TetraSpec is an advanced AI development framework designed for VS Code agents. It establishes a structured, robust engineering methodology for greenfield scaffolding and brownfield evolution across diverse backend and frontend technology stacks.
 
 ---
