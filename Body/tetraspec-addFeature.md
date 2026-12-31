@@ -16,4 +16,7 @@ Before writing any code or source-of-truth files, grill the user with 2 to 7 tar
    - Affected Modules: Existing modules impacted and new modules needed.
    - New Dependencies Required: Package name, version, purpose, and exact dependency file to update (`requirements.txt`, `package.json`, `*.csproj`, `composer.json`, `pom.xml`/`build.gradle`).
    - Risk Assessment.
+
+## Step 3: Optional Cloud Push (GitHub MCP)
+If the GitHub MCP server is active, use GitHub MCP tool calls to commit the generated source-of-truth file (`TetraSpec/Legs/feature-XXX.md`) and create a feature branch on the remote repository.
 3. Present the source-of-truth file and ask for user approval before breaking down tasks.

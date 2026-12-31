@@ -71,6 +71,10 @@ The **TetraSpec** application development framework has been fully designed and 
 8. **`/tetraspec-toggleAuth`** — Adds authentication on demand (left out of base scaffold).
 
 ### Stage 5: Presentation & Utilities (Optional Skills)
+17. **`/tetraspec-batchOps`** — Executes batch operations across multiple workspace projects.
+15. **`/tetraspec-gitIssue`** — Creates GitHub issues on remote repositories using project metadata from `Legs/`.
+16. **`/tetraspec-testProject`** — Executes framework-native test suites and generates test reports in `Legs/`.
+14. **`/tetraspec-pushToGitHub`** — Pushes project code and metadata to GitHub via GitHub MCP tool calls, creating branches, commits, and Pull Requests.
 9. **`/tetraspec-archiveProject`** — Captures full current state into appendable archive (`Legs/project-archive.md`) for cross-agent continuity.
 10. **`/tetraspec-present`** — Archify generates HTML/SVG architecture diagram (`diagram-XXX.html`).
 11. **`/tetraspec-dashboard`** — Dashboard-design skill scaffolds admin/monitoring UI (`dashboard-XXX/`).
@@ -109,3 +113,22 @@ Output in `Legs/` before coding: User request, Grilling Q&A, Custom Context, Acc
 - **Single-Task Execution:** One subtask per `/tetraspec-executeTask` call
 - **Folder Boundary:** Head thinks, Body instructs, Legs executes
 - **Memory & Continuity:** `project-archive.md` records session history
+---
+
+## 9. Future Roadmap: Model Context Protocol (MCP) Integration (Version 2)
+**Status:** Planned / Optional Extension
+**Purpose:** Supercharge TetraSpec with native Model Context Protocol (MCP) support for advanced VS Code and Claude Desktop agents.
+
+### Planned MCP Architecture
+- **New Folder:** `TetraSpec/MCP/` containing `tetraspec_server.py` built using the Python MCP SDK.
+- **Root Config:** `mcp.json` or `.vscode/mcp.json` to spin up the server daemon automatically.
+- **Exposed Resources:**
+  - `tetraspec://projects` (active workspace projects)
+  - `tetraspec://spec/{project_name}` (structured project specs)
+  - `tetraspec://tasks/{project_name}` (active task checklists)
+- **Exposed Tools:** Native tool bindings for `scaffold_project`, `scan_project`, `complete_task`, etc.
+- **GitHub MCP Integration (Cloud Pipeline):**
+  - Integrate official GitHub MCP server tools for automated git branching, committing, pushing, and Pull Request creation.
+  - Enable autonomous end-to-end cloud development pipelines where AI agents scaffold, build, test, and push code directly to GitHub via MCP tool calls.
+- **Backward Compatibility:** Designed as an optional enhancement layer; core CLI/script execution via `Engine/` remains fully functional whether MCP is active or not.
+

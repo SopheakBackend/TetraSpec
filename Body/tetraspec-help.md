@@ -21,6 +21,10 @@ When the user triggers `/tetraspec-help`:
 
 ### Stage 5: Presentation & Utilities
 - `/tetraspec-archiveProject` - Captures the full current workspace state into an appendable archive (`TetraSpec/Legs/project-archive.md`) for cross-agent handover and continuity.
+- `/tetraspec-pushToGitHub` - Pushes project code and metadata to GitHub via GitHub MCP tool calls, creating branches, commits, and Pull Requests.
+- `/tetraspec-gitIssue` - Creates GitHub issues on remote repositories using project metadata from `TetraSpec/Legs/`.
+- `/tetraspec-batchOps` - Executes batch operations (scan all, test all, health check, push all) across multiple projects in the workspace.
+- `/tetraspec-testProject` - Executes framework-native test suites and generates test reports in `TetraSpec/Legs/`.
 - `/tetraspec-present` - Runs Archify to generate standalone HTML/SVG architecture and workflow diagrams (`TetraSpec/Legs/diagram-XXX.html`).
 - `/tetraspec-dashboard` - Scaffolds admin and monitoring UI views following dashboard design guidelines (`TetraSpec/Legs/dashboard-XXX/`).
 - `/tetraspec-status` - Read-only summary of active projects, framework types, database engines, authentication configurations, and task progress.

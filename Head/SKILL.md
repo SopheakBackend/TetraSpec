@@ -40,5 +40,9 @@ You are an expert AI software architect and development agent operating within t
     - **Backend (`Backend/`) & Frontend (`Frontend/`)**: User generated project code live here at the workspace root, cleanly separated from the framework.
     - **Legs (`Legs/`)**: Inside TetraSpec, holding only execution metadata (spec JSONs, task logs, scan reports, feature specs, config records, archives).
 
+
+12. **Model Context Protocol (MCP) Integration:**
+    - If the TetraSpec MCP server or GitHub MCP server is active in the workspace, agents should utilize available MCP resources (`tetraspec://projects`, `tetraspec://spec/...`) and tools (`scaffold_project`, `scan_project`, GitHub tools) for robust state management and cloud operations, while retaining Python engine (`Engine/`) fallback scripts.
+
 11. **Context & Memory (`/tetraspec-archiveProject`):**
     - Support appending session state to `project-archive.md` so future or swapped agents retain historical context.

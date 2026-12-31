@@ -1,0 +1,23 @@
+﻿{
+  "mcpServers": {
+    "tetraspec": {
+      "command": "python",
+      "args": ["MCP/tetraspec_server.py"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_TOKEN}"
+      }
+    },
+    "github-multi": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_TOKEN}",
+        "GITHUB_DEFAULT_OWNER": "${env:GITHUB_OWNER}"
+      }
+    }
+  }
+}

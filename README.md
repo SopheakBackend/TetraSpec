@@ -12,24 +12,26 @@ Workspace Root/
 ├── Frontend/            ← User frontend projects (React, Vue, Next.js, Angular)
 └── TetraSpec/
     ├── Head/SKILL.md                    ← Master rules and agent constraints
-    ├── Body/tetraspec-*.md              ← 13 slash command instruction files
+    ├── Body/tetraspec-*.md              ← 15 slash command instruction files
     ├── Engine/*.py                      ← Python execution engines
+    ├── MCP/                             ← Model Context Protocol (MCP) server layer
     └── Legs/                            ← Execution metadata only (specs, tasks, scans, archives)
 ```
 
 ---
 
-## Architecture: Head / Body / Engine / Legs
+## Architecture: Head / Body / Engine / MCP / Legs
 
 - **Head (Brain):** Contains global house rules, agent personas, and core engineering constraints (`Head/SKILL.md`).
-- **Body (Instructions):** Contains 13 structured instruction files (`tetraspec-*.md`) defining exact execution steps for each slash command.
+- **Body (Instructions):** Contains 15 structured instruction files (`tetraspec-*.md`) defining exact execution steps for each slash command.
 - **Engine (Execution):** Contains Python scripts (`Engine/*.py`) that handle deterministic scaffolding, scanning, configuration changes, archiving, and presentation.
+- **MCP (Protocol Layer - Experimental / Test State):** Contains the custom TetraSpec MCP server (`MCP/tetraspec_server.py`) and configuration (`mcp.json`). This layer is currently in an experimental / test state to evaluate native agent resource queries and GitHub cloud integration.
 - **Backend / Frontend (User Code):** Isolated at the workspace root to keep project code cleanly separated from framework logic.
 - **Legs (Metadata):** Stores runtime execution metadata including specification JSONs, task tracking logs, scan reports, and project archives.
 
 ---
 
-## Complete Slash Command Directory (13 Commands)
+## Complete Slash Command Directory (15 Commands)
 
 ### Stage 1: Green Field Creation
 1. `/tetraspec-newProject` - Interactive wizard: asks domain, framework, project name, scouts custom frameworks, and scaffolds canonical base structure in `Backend/` or `Frontend/`.
@@ -47,12 +49,16 @@ Workspace Root/
 7. `/tetraspec-changeDatabase` - Swaps database engines (PostgreSQL, MySQL, SQLite, SQL Server) with impact disclosure. (experimental)
 8. `/tetraspec-toggleAuth` - Adds authentication strategies (JWT, Session, OAuth) on demand. (experimental)
 
-### Stage 5: Presentation and Utilities
+### Stage 5: Presentation, Utilities, and Cloud Pipeline
 9. `/tetraspec-archiveProject` - Captures full current state into an appendable archive for cross-agent handover and continuity.
-10. `/tetraspec-present` - Generates standalone HTML/SVG architecture and workflow diagrams.
-11. `/tetraspec-dashboard` - Scaffolds admin and monitoring UI views following dashboard design guidelines.
-12. `/tetraspec-status` - Provides a read-only summary of active projects, frameworks, databases, authentication, and task progress.
-13. `/tetraspec-help` - Displays the command directory in chat.
+10. `/tetraspec-pushToGitHub` - Pushes project code and metadata to GitHub via GitHub MCP tool calls, creating branches, commits, and Pull Requests.
+11. `/tetraspec-gitIssue` - Creates GitHub issues on remote repositories using project metadata from `TetraSpec/Legs/`.
+12. `/tetraspec-batchOps` - Executes batch operations across multiple projects in the workspace.
+13. `/tetraspec-testProject` - Executes framework-native test suites and generates test reports in `TetraSpec/Legs/`.
+14. `/tetraspec-present` - Generates standalone HTML/SVG architecture and workflow diagrams.
+15. `/tetraspec-dashboard` - Scaffolds admin and monitoring UI views following dashboard design guidelines.
+16. `/tetraspec-status` - Provides a read-only summary of active projects, frameworks, databases, authentication, and task progress.
+17. `/tetraspec-help` - Displays the command directory in chat.
 
 ---
 
@@ -75,6 +81,9 @@ Workspace Root/
 - `source_of_truth.py`: Compiles grilling answers and impact analysis into feature/update specs.
 - `task_breaker.py`: Decomposes specs into checklist task logs.
 - `task_executor.py`: Manages single-task execution and checkbox completion.
+- `health_engine.py`: Aggregates cross-project health metrics and dashboards.
+- `secret_manager.py`: Manages per-project `.env` configurations.
+- `project_migrator.py`: Handles project cloning and migration.
 
 ---
 
@@ -85,4 +94,5 @@ To verify workspace health and project scanning from the workspace root:
 ```bash
 python Engine/presenter.py
 python Engine/scanner.py test_django_app
+python Engine/health_engine.py
 ```

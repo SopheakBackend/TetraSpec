@@ -36,3 +36,9 @@ Once the user confirms domain, framework, and project name:
    - The project spec in `TetraSpec/Legs/spec-<project_name>.json` (SQLite default, auth: none)
    - The initial task log in `TetraSpec/Legs/task-<project_name>.md`
 3. Present the generated file tree to the user and prompt them to begin development using `/tetraspec-addFeature` or `/tetraspec-updateProject`.
+
+## Step 5: Optional Cloud Push (GitHub MCP)
+If the GitHub MCP server is active in the workspace:
+- Initialize git in the generated `Backend/<project_name>/` or `Frontend/<project_name>/` folder.
+- Create a new feature branch, commit the scaffolded files, and push to your remote GitHub repository using GitHub MCP tool calls.
+- Open a Pull Request referencing the initial scaffolding spec.
